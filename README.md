@@ -254,6 +254,23 @@ ALL 19 FUNCTIONS PASS PARITY TESTS
 
 ---
 
+### Optional Linux wheel check with Rust 1.100.1
+
+For Linux x86-64 and CPython 3.15, put Rust 1.100.1, Cargo 1.100.1 and
+maturin 1.11 on PATH. The Python interpreter needs venv, pip, NumPy and pytest.
+Prime the locked Cargo dependencies in advance or configure an offline vendor
+directory. Set the toolchain for this command only when using rustup.
+
+```bash
+RUSTUP_TOOLCHAIN=1.100.1 bash tools/check-linux-wheel.sh /tmp/new-wheel-dir
+```
+
+The output directory must be new. This check uses a temporary Cargo target,
+builds the release wheel offline and runs the numerical parity suite against a
+fresh installation. It leaves the wheel for local inspection. It does not
+change the default compiler, install into your working environment, or publish
+the wheel. The compatibility check covers this configuration only.
+
 ## Integration — One-Line Swap
 
 ```python
